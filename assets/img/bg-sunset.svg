@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 800" preserveAspectRatio="xMidYMid slice" width="1920" height="800">
+  <!-- Placeholder landscape at dusk (1920x800). Replace with your own photo. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1222"/><stop offset=".45" stop-color="#3a2a3a"/><stop offset=".68" stop-color="#c46a3a"/><stop offset=".8" stop-color="#1b1a26"/></linearGradient>
+  </defs>
+  <rect width="1920" height="800" fill="url(#sky)"/>
+  <circle cx="1350" cy="530" r="70" fill="#ffb066" opacity=".5"/>
+  <path fill="#1d1b2a" d="M0 560 300 420l200 90 280-190 240 200 230-140 300 180 370-150v590H0z"/>
+  <path fill="#0d1220" d="M0 620 380 520l250 70 330-120 300 130 270-80 390 110v370H0z"/>
+  <rect y="650" width="1920" height="150" fill="#070b14"/>
+</svg>

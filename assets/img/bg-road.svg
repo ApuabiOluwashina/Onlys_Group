@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 900" preserveAspectRatio="xMidYMid slice" width="1920" height="900">
+  <!-- Placeholder "speed" background (1920x900). Replace with your own photo. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050a14"/><stop offset="1" stop-color="#0a1324"/></linearGradient>
+    <linearGradient id="streak" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5b82ff" stop-opacity="0"/><stop offset=".7" stop-color="#7fa0ff" stop-opacity=".9"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+  </defs>
+  <rect width="1920" height="900" fill="url(#bg)"/>
+  <g fill="none" stroke="url(#streak)" stroke-linecap="round">
+    <path stroke-width="3" d="M700 520C1100 470 1500 380 1920 300"/>
+    <path stroke-width="2" d="M800 560C1200 520 1560 450 1920 400"/>
+    <path stroke-width="5" d="M900 610C1300 590 1620 560 1920 520"/>
+    <path stroke-width="2" d="M650 650C1100 660 1500 670 1920 690"/>
+    <path stroke-width="3" d="M760 700C1150 730 1550 780 1920 840"/>
+  </g>
+  <ellipse cx="1500" cy="620" rx="520" ry="120" fill="#2357ff" opacity=".12"/>
+</svg>
