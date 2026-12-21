@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" width="1600" height="700">
+  <!-- Placeholder car cut-out. Replace with a transparent PNG/WebP of your own car (about 1600x700). -->
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b9c4d8"/><stop offset=".45" stop-color="#6e7d98"/><stop offset="1" stop-color="#2a3446"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b3a55"/><stop offset=".6" stop-color="#0d1524"/><stop offset="1" stop-color="#1b2640"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".7"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <radialGradient id="rim" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#9aa6bd"/><stop offset=".7" stop-color="#4b566b"/><stop offset="1" stop-color="#1c2331"/></radialGradient>
+  </defs>
+  <ellipse cx="810" cy="640" rx="720" ry="42" fill="url(#shadow)"/>
+  <path fill="url(#body)" d="M120 470c0-40 30-65 90-75l220-25c90-70 170-120 290-135l360-5c100 2 180 50 260 130l90 20c50 12 70 40 70 80v40c0 20-15 30-35 30h-105a120 120 0 0 0-240 0H520a120 120 0 0 0-240 0H150c-20 0-30-15-30-35z"/>
+  <path fill="url(#glass)" d="M470 378 735 266c20-8 40-11 60-11h255c60 2 110 30 160 80l35 43z"/>
+  <path stroke="#56637c" stroke-width="10" d="M930 258v122"/>
+  <path fill="none" stroke="#dfe6f3" stroke-opacity=".55" stroke-width="4" d="M200 430h1230"/>
+  <path fill="#eaf1ff" d="M1440 400h45c8 0 12 8 10 16l-4 10h-55z" opacity=".9"/>
+  <path fill="#ff4a4a" d="M126 432h28v26h-30z" opacity=".85"/>
+  <circle cx="400" cy="545" r="100" fill="#0b0f17"/><circle cx="400" cy="545" r="58" fill="url(#rim)"/><circle cx="400" cy="545" r="14" fill="#0b0f17"/>
+  <circle cx="1240" cy="545" r="100" fill="#0b0f17"/><circle cx="1240" cy="545" r="58" fill="url(#rim)"/><circle cx="1240" cy="545" r="14" fill="#0b0f17"/>
+</svg>

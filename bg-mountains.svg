@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" width="1920" height="1080">
+  <!-- Placeholder background scene (1920x1080). Replace with your own photo. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050a14"/><stop offset=".55" stop-color="#0d1a33"/><stop offset=".75" stop-color="#1a2c52"/><stop offset="1" stop-color="#060b16"/></linearGradient>
+    <radialGradient id="glow" cx=".72" cy=".62" r=".45"><stop offset="0" stop-color="#3d67d6" stop-opacity=".45"/><stop offset="1" stop-color="#3d67d6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1526"/><stop offset="1" stop-color="#05090f"/></linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <rect width="1920" height="1080" fill="url(#glow)"/>
+  <path fill="#14213d" d="M0 640 260 430l170 120 260-260 230 220 160-110 280 250 200-170 360 260v360H0z" opacity=".9"/>
+  <path fill="#0d172c" d="M0 700 340 560l210 90 300-220 260 210 240-130 330 190 240-90v560H0z"/>
+  <rect y="760" width="1920" height="320" fill="url(#floor)"/>
+  <path stroke="#3d67d6" stroke-opacity=".25" stroke-width="2" d="M0 760h1920"/>
+</svg>
