@@ -12,7 +12,7 @@
  *          people don't see the placeholder brand flash up.
  */
 window.ONLYS_CONFIG = {
-  API_URL: "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE",
+  API_URL: "https://script.google.com/macros/s/AKfycbxRVP2fWeNKUlfflpfTHclkvJd5jubgl4wbNq3_xxOI26KbqgjDlaat9Aw9LggnKL2a/exec",
   CACHE_MINUTES: 10,
   WAIT_MS: 2500
 };
