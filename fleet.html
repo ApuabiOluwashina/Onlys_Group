@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fleet & Services</title>
+  <meta name="description" content="">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Carlito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js"></script>
+</head>
+<body data-page="fleet" data-title="page.fleet.title">
+  <header id="site-header" class="site-header"></header>
+
+  <main>
+    <!-- PAGE HERO (layered) -->
+    <section class="hero page-hero">
+      <div class="layer-bg hero-bg" data-bg="fleetpage.bg"></div>
+      <div class="hero-shade"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow" data-k="fleetpage.eyebrow"></p>
+          <h1 class="hero-title" data-k="fleetpage.title"></h1>
+          <p class="hero-text" data-k="fleetpage.text"></p>
+        </div>
+        <div class="hero-visual">
+          <div class="glow"></div>
+          <img class="layer-fg hero-car" data-img="fleetpage.car" alt="">
+        </div>
+      </div>
+    </section>
+
+    <!-- FLEET GRID -->
+    <section class="section" id="fleet">
+      <div class="container">
+        <div class="chips" id="fleetFilters"></div>
+        <div class="fleet-grid" id="fleetGrid"></div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow" data-k="services.eyebrow"></p>
+            <h2 class="section-title" data-k="services.title"></h2>
+          </div>
+          <p class="muted" data-k="services.text"></p>
+        </div>
+        <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- COMPARE -->
+    <section class="section" id="compare">
+      <div class="container">
+        <div class="panel reveal">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow" data-k="compare.eyebrow"></p>
+              <h3 class="panel-title" data-k="compare.title"></h3>
+            </div>
+            <select id="compareSelect" class="compare-select" aria-label="Compare"></select>
+          </div>
+          <div id="compareTable"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA (layered) -->
+    <section class="cta layered-section">
+      <div class="layer-bg" data-bg="cta.bg"></div>
+      <div class="container cta-inner">
+        <div class="reveal">
+          <h2 data-k="cta.title"></h2>
+          <p data-k="cta.text"></p>
+          <div class="btn-row">
+            <a class="btn btn-primary" data-href="cta.btn1_link" data-k="cta.btn1_label"></a>
+            <a class="btn btn-ghost" data-href="cta.btn2_link" data-k="cta.btn2_label"></a>
+          </div>
+        </div>
+        <img class="layer-fg cta-car" data-img="cta.car" alt="">
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="js/icons.js"></script>
+  <script src="js/defaults.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Us</title>
+  <meta name="description" content="">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Carlito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js"></script>
+</head>
+<body data-page="about" data-title="page.about.title">
+  <header id="site-header" class="site-header"></header>
+
+  <main>
+    <!-- PAGE HERO (layered) -->
+    <section class="hero page-hero">
+      <div class="layer-bg hero-bg" data-bg="about.bg"></div>
+      <div class="hero-shade"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow" data-k="about.eyebrow"></p>
+          <h1 class="hero-title" data-k="about.title"></h1>
+          <p class="hero-text" data-k="about.text"></p>
+        </div>
+        <div class="hero-visual">
+          <div class="glow"></div>
+          <img class="layer-fg hero-car" data-img="about.image" alt="">
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR STORY (layered: scene behind a framed photo) -->
+    <section class="section">
+      <div class="container story-split">
+        <div class="reveal">
+          <p class="eyebrow" data-k="about.story_eyebrow"></p>
+          <h2 class="section-title" data-k="about.story_title" style="text-transform:none"></h2>
+          <p data-k="about.story_text"></p>
+        </div>
+        <div class="story-visual layered reveal">
+          <div class="layer-bg" data-bg="about.story_bg"></div>
+          <img class="layer-fg" data-img="about.story_image" alt="">
+        </div>
+      </div>
+    </section>
+
+    <!-- MISSION & VISION -->
+    <section class="section">
+      <div class="container mv-grid">
+        <div class="panel reveal">
+          <span class="feature-ico" data-icon="target"></span>
+          <h3 class="panel-title" data-k="about.mission_title" style="margin-top:12px"></h3>
+          <p data-k="about.mission_text"></p>
+        </div>
+        <div class="panel reveal">
+          <span class="feature-ico" data-icon="eye"></span>
+          <h3 class="panel-title" data-k="about.vision_title" style="margin-top:12px"></h3>
+          <p data-k="about.vision_text"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats-band">
+      <div class="container"><div class="stats" data-stats="about"></div></div>
+    </section>
+
+    <!-- VALUES -->
+    <section class="section">
+      <div class="container">
+        <p class="eyebrow" data-k="values.eyebrow"></p>
+        <h2 class="section-title" data-k="values.title"></h2>
+        <div class="values-grid" id="valuesGrid"></div>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="section">
+      <div class="container">
+        <p class="eyebrow" data-k="timeline.eyebrow"></p>
+        <h2 class="section-title" data-k="timeline.title"></h2>
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-k="team.eyebrow"></p>
+            <h2 class="section-title" data-k="team.title"></h2>
+          </div>
+          <p class="muted" data-k="team.text"></p>
+        </div>
+        <div class="team-grid" id="teamGrid"></div>
+      </div>
+    </section>
+
+    <!-- BRANCH NETWORK -->
+    <section class="section" id="branches">
+      <div class="container">
+        <div class="panel branch-panel reveal">
+          <p class="eyebrow" data-k="branches.eyebrow"></p>
+          <h3 class="panel-title" data-k="branches.title"></h3>
+          <p class="muted" data-k="branches.text"></p>
+          <div class="branch-map-wrap">
+            <div class="branch-map" id="aboutMap"></div>
+            <div class="region-cards"></div>
+          </div>
+          <a class="text-link" data-href="branches.all_link"><span data-k="branches.all_label"></span><span data-icon="arrow"></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA (layered) -->
+    <section class="cta layered-section">
+      <div class="layer-bg" data-bg="cta.bg"></div>
+      <div class="container cta-inner">
+        <div class="reveal">
+          <h2 data-k="cta.title"></h2>
+          <p data-k="cta.text"></p>
+          <div class="btn-row">
+            <a class="btn btn-primary" data-href="cta.btn1_link" data-k="cta.btn1_label"></a>
+            <a class="btn btn-ghost" data-href="cta.btn2_link" data-k="cta.btn2_label"></a>
+          </div>
+        </div>
+        <img class="layer-fg cta-car" data-img="cta.car" alt="">
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="js/icons.js"></script>
+  <script src="js/defaults.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

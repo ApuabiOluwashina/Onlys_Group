@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Onlys Group</title>
+  <meta name="description" content="">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Carlito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js"></script>
+</head>
+<body data-page="home" data-title="page.home.title">
+  <header id="site-header" class="site-header"></header>
+
+  <main>
+    <!-- HERO (layered: background scene + car cut-out) -->
+    <section class="hero" id="top">
+      <div class="layer-bg hero-bg" data-bg="hero.bg"></div>
+      <div class="hero-shade"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow" data-k="hero.eyebrow"></p>
+          <h1 class="hero-title" data-k="hero.title"></h1>
+          <p class="hero-text" data-k="hero.text"></p>
+          <div class="btn-row">
+            <a class="btn btn-primary" data-href="hero.cta1_link" data-k="hero.cta1_label"></a>
+            <a class="btn btn-ghost" data-href="hero.cta2_link" data-k="hero.cta2_label"></a>
+          </div>
+          <button type="button" class="video-link" data-video-key="hero.video_url" hidden>
+            <span data-icon="play"></span><span data-k="hero.video_label"></span>
+          </button>
+        </div>
+        <div class="hero-visual">
+          <div class="glow"></div>
+          <img class="layer-fg hero-car" data-img="hero.car" alt="">
+        </div>
+      </div>
+      <nav class="side-nav" aria-label="Page sections">
+        <a href="#top" class="is-active"><span>01</span><em data-k="sidenav.1"></em></a>
+        <a href="#fleet"><span>02</span><em data-k="sidenav.2"></em></a>
+        <a href="#design"><span>03</span><em data-k="sidenav.3"></em></a>
+        <a href="#offers"><span>04</span><em data-k="sidenav.4"></em></a>
+        <a href="#book"><span>05</span><em data-k="sidenav.5"></em></a>
+      </nav>
+      <a class="scroll-hint" href="#fleet"><span class="mouse"></span><span data-k="hero.scroll"></span></a>
+    </section>
+
+    <!-- FLEET CAROUSEL + FEATURE STRIP -->
+    <section class="section fleet-showcase" id="fleet">
+      <div class="container">
+        <p class="eyebrow center" data-k="fleet.eyebrow"></p>
+        <div class="carousel">
+          <button type="button" class="car-arrow" data-carousel="-1" aria-label="Previous"><span data-icon="arrowLeft"></span></button>
+          <div class="carousel-stage" id="fleetCarousel"></div>
+          <button type="button" class="car-arrow" data-carousel="1" aria-label="Next"><span data-icon="arrowRight"></span></button>
+        </div>
+        <div class="dots" id="fleetDots"></div>
+        <div class="feature-strip reveal" id="featureStrip"></div>
+      </div>
+    </section>
+
+    <!-- DESIGN / COMFORT SHOWCASE WITH TABS -->
+    <section class="section" id="design">
+      <div class="container design-grid">
+        <div class="design-copy reveal">
+          <h2 class="section-title" data-k="design.title"></h2>
+          <p data-k="design.text"></p>
+          <a class="btn btn-ghost" data-href="design.btn_link" data-k="design.btn_label"></a>
+        </div>
+        <div class="design-visual layered">
+          <div class="layer-bg" data-bg="design.bg"></div>
+          <img class="layer-fg" id="showcaseImg" alt="">
+          <p class="showcase-caption" id="showcaseCaption"></p>
+        </div>
+      </div>
+      <div class="container"><div class="tabs" id="showcaseTabs"></div></div>
+    </section>
+
+    <!-- BUDGET FINDER + COMPARE -->
+    <section class="section">
+      <div class="container two-panels">
+        <div class="panel reveal">
+          <p class="eyebrow" data-k="finder.eyebrow"></p>
+          <h3 class="panel-title" data-k="finder.title"></h3>
+          <p class="muted small" data-k="finder.text"></p>
+          <div class="finder-body">
+            <div class="budget-list" id="budgetButtons"></div>
+            <div class="finder-cars" id="finderCars"></div>
+          </div>
+          <a class="text-link" data-href="finder.link"><span data-k="finder.link_label"></span><span data-icon="arrow"></span></a>
+        </div>
+        <div class="panel reveal" id="compare">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow" data-k="compare.eyebrow"></p>
+              <h3 class="panel-title" data-k="compare.title"></h3>
+            </div>
+            <select id="compareSelect" class="compare-select" aria-label="Compare"></select>
+          </div>
+          <div id="compareTable"></div>
+          <a class="text-link" data-href="compare.link"><span data-k="compare.link_label"></span><span data-icon="arrow"></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERFORMANCE / WHY US (layered: light-streak road + car) -->
+    <section class="perf layered-section">
+      <div class="layer-bg" data-bg="perf.bg"></div>
+      <div class="container perf-inner">
+        <div class="perf-copy reveal">
+          <p class="eyebrow" data-k="perf.eyebrow"></p>
+          <h2 class="section-title" data-k="perf.title"></h2>
+          <div class="stats" data-stats="home"></div>
+          <a class="btn btn-ghost" data-href="perf.btn_link" data-k="perf.btn_label"></a>
+        </div>
+        <div class="perf-visual"><img class="layer-fg" data-img="perf.car" alt=""></div>
+      </div>
+    </section>
+
+    <!-- THREE FEATURE CARDS -->
+    <section class="section">
+      <div class="container cards3">
+        <article class="panel card-feature reveal">
+          <p class="eyebrow" data-k="cards.c1_eyebrow"></p>
+          <h3 class="panel-title" data-k="cards.c1_title"></h3>
+          <div class="card-split">
+            <div>
+              <div class="big-stat"><strong data-k="cards.c1_value"></strong><span data-k="cards.c1_unit"></span></div>
+              <p class="muted small" data-k="cards.c1_note"></p>
+            </div>
+            <img class="card-img" data-img="cards.c1_image" alt="">
+          </div>
+        </article>
+        <article class="panel card-feature reveal">
+          <p class="eyebrow" data-k="cards.c2_eyebrow"></p>
+          <h3 class="panel-title" data-k="cards.c2_title"></h3>
+          <div class="card-split">
+            <ul class="check-list" id="smartList"></ul>
+            <img class="card-img" data-img="cards.c2_image" alt="">
+          </div>
+        </article>
+        <article class="panel card-feature reveal">
+          <p class="eyebrow" data-k="cards.c3_eyebrow"></p>
+          <h3 class="panel-title" data-k="cards.c3_title"></h3>
+          <div class="class-chips" id="classChips"></div>
+          <div class="class-preview">
+            <img id="classCarImg" alt="">
+            <div id="classCarInfo"></div>
+          </div>
+          <a class="text-link" data-href="cards.c3_link"><span data-k="cards.c3_link_label"></span><span data-icon="arrow"></span></a>
+        </article>
+      </div>
+    </section>
+
+    <!-- OFFERS (layered: landscape + car line-up) -->
+    <section class="offers layered-section" id="offers">
+      <div class="layer-bg" data-bg="offers.bg"></div>
+      <div class="container offers-inner">
+        <div class="offers-copy reveal">
+          <p class="eyebrow" data-k="offers.eyebrow"></p>
+          <h2 class="section-title" data-k="offers.title"></h2>
+          <div class="offers-list" id="offersList"></div>
+        </div>
+        <img class="layer-fg offers-img" data-img="offers.image" alt="">
+      </div>
+    </section>
+
+    <!-- BOOKING FORM + BRANCH MAP -->
+    <section class="section" id="book">
+      <div class="container book-grid">
+        <div class="panel book-panel reveal">
+          <div>
+            <p class="eyebrow" data-k="book.eyebrow"></p>
+            <h3 class="panel-title" data-k="book.title"></h3>
+            <p class="muted small" data-k="book.text"></p>
+            <form class="form" data-form="booking" autocomplete="on">
+              <div class="form-grid">
+                <input name="name" type="text" required data-ph="form.name">
+                <input name="phone" type="tel" required data-ph="form.phone">
+                <select name="vehicle" data-options="vehicles" required></select>
+                <select name="branch" data-options="branches" required></select>
+                <input name="date" type="date" required data-ph="form.date" title="Pickup date">
+                <input name="time" type="time" data-ph="form.time" title="Pickup time">
+              </div>
+              <button type="submit" class="btn btn-primary btn-block" data-k="form.submit"></button>
+              <p class="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+          <img class="layer-fg" data-img="book.image" alt="">
+        </div>
+
+        <div class="panel branch-panel reveal" id="branches">
+          <p class="eyebrow" data-k="branches.eyebrow"></p>
+          <h3 class="panel-title" data-k="branches.title"></h3>
+          <p class="muted" data-k="branches.text"></p>
+          <div><a class="btn btn-primary btn-sm" data-href="branches.btn_link" data-k="branches.btn_label"></a></div>
+          <div class="branch-map-wrap">
+            <div class="branch-map" id="homeMap"></div>
+            <div class="region-cards"></div>
+          </div>
+          <a class="text-link" data-href="branches.all_link"><span data-k="branches.all_label"></span><span data-icon="arrow"></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORIES + NEWS -->
+    <section class="section">
+      <div class="container stories-grid">
+        <div class="panel stories-panel reveal">
+          <div>
+            <p class="eyebrow" data-k="stories.eyebrow"></p>
+            <h3 class="panel-title" data-k="stories.title"></h3>
+            <p class="muted" data-k="stories.text"></p>
+            <a class="btn btn-ghost btn-sm" data-href="stories.btn_link" data-k="stories.btn_label"></a>
+          </div>
+          <div class="stories-list" id="storiesList"></div>
+        </div>
+        <div class="panel reveal">
+          <p class="eyebrow" data-k="news.eyebrow"></p>
+          <h3 class="panel-title" data-k="news.title"></h3>
+          <div class="news-list" id="newsList"></div>
+          <div style="margin-top:16px"><a class="btn btn-ghost btn-sm" data-href="news.btn_link" data-k="news.btn_label"></a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA (layered) -->
+    <section class="cta layered-section">
+      <div class="layer-bg" data-bg="cta.bg"></div>
+      <div class="container cta-inner">
+        <div class="reveal">
+          <h2 data-k="cta.title"></h2>
+          <p data-k="cta.text"></p>
+          <div class="btn-row">
+            <a class="btn btn-primary" data-href="cta.btn1_link" data-k="cta.btn1_label"></a>
+            <a class="btn btn-ghost" data-href="cta.btn2_link" data-k="cta.btn2_label"></a>
+          </div>
+        </div>
+        <img class="layer-fg cta-car" data-img="cta.car" alt="">
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="js/icons.js"></script>
+  <script src="js/defaults.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

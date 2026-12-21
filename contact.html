@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact & Booking</title>
+  <meta name="description" content="">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Carlito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js"></script>
+</head>
+<body data-page="contact" data-title="page.contact.title">
+  <header id="site-header" class="site-header"></header>
+
+  <main>
+    <!-- PAGE HERO (layered) -->
+    <section class="hero page-hero">
+      <div class="layer-bg hero-bg" data-bg="contact.bg"></div>
+      <div class="hero-shade"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow" data-k="contact.eyebrow"></p>
+          <h1 class="hero-title" data-k="contact.title"></h1>
+          <p class="hero-text" data-k="contact.text"></p>
+        </div>
+        <div class="hero-visual">
+          <div class="glow"></div>
+          <img class="layer-fg hero-car" data-img="contact.car" alt="">
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKING FORM + CONTACT INFO -->
+    <section class="section" id="book">
+      <div class="container contact-grid">
+        <div class="panel reveal">
+          <p class="eyebrow" data-k="book.eyebrow"></p>
+          <h3 class="panel-title" data-k="book.title"></h3>
+          <p class="muted small" data-k="book.text"></p>
+          <form class="form" data-form="booking" autocomplete="on">
+            <div class="form-grid">
+              <input name="name" type="text" required data-ph="form.name">
+              <input name="phone" type="tel" required data-ph="form.phone">
+              <input name="email" type="email" class="span-2" data-ph="form.email">
+              <select name="vehicle" data-options="vehicles" required></select>
+              <select name="branch" data-options="branches" required></select>
+              <input name="date" type="date" required data-ph="form.date" title="Pickup date">
+              <input name="time" type="time" data-ph="form.time" title="Pickup time">
+              <textarea name="message" class="span-2" data-ph="form.message"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" data-k="form.submit"></button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="panel reveal">
+          <h3 class="panel-title" data-k="contact.info_title"></h3>
+          <div class="info-list">
+            <div class="info-row"><span class="feature-ico" data-icon="phone"></span>
+              <div><small data-k="footer.hotline_label"></small><a class="hotline-big" data-tel="footer.hotline" data-k="footer.hotline"></a></div></div>
+            <div class="info-row"><span class="feature-ico" data-icon="mail"></span>
+              <div><small data-k="contact.email_label"></small><a data-mail="footer.email" data-k="footer.email"></a></div></div>
+            <div class="info-row"><span class="feature-ico" data-icon="pin"></span>
+              <div><small data-k="contact.office_label"></small><span data-k="footer.address"></span></div></div>
+            <div class="info-row"><span class="feature-ico" data-icon="clock"></span>
+              <div><small data-k="contact.hours_label"></small><span data-k="contact.hours"></span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BRANCHES: MAP + REGION FILTER + LIST -->
+    <section class="section" id="branches">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-k="branches.eyebrow"></p>
+            <h2 class="section-title" data-k="branches.title"></h2>
+          </div>
+          <p class="muted" data-k="branches.text"></p>
+        </div>
+        <div class="branches-layout">
+          <div class="branch-map" id="contactMap"></div>
+          <div class="branch-side">
+            <div class="region-cards"></div>
+            <div id="branchList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="js/icons.js"></script>
+  <script src="js/defaults.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
