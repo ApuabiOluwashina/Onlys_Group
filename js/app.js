@@ -109,6 +109,20 @@
     if (md && t('page.description')) md.setAttribute('content', t('page.description'));
   }
 
+  /* ---------- logo size (Content: brand.logo_height, _mobile, _footer, in pixels) ---------- */
+  function applyLogoSize() {
+    var root = document.documentElement.style;
+    var px = function (k, fb) { var n = num(t(k)); return (n >= 12 && n <= 300 ? n : fb); };
+    var h = px('brand.logo_height', 44), hm = px('brand.logo_height_mobile', Math.min(h, 36)), hf = px('brand.logo_height_footer', h);
+    root.setProperty('--logo-h', h + 'px');
+    root.setProperty('--logo-h-mobile', hm + 'px');
+    root.setProperty('--logo-h-footer', hf + 'px');
+    // grow the header bar if the logo is taller than it
+    var mobile = window.innerWidth <= 900;
+    var need = (mobile ? hm : h) + 24, base = mobile ? 64 : 72;
+    if (t('brand.logo') && need > base) root.setProperty('--header-h', need + 'px'); else root.removeProperty('--header-h');
+  }
+
   /* ---------- shared header & footer ---------- */
   function renderHeader() {
     var h = $('#site-header'); if (!h) return;
@@ -457,7 +471,7 @@
      floating. This crops each transparent image to the car itself. Works for
      images in your GitHub repo (and any host that allows it); others are left as-is. */
   var trimCache = {};
-  var TRIM_SEL = 'img.layer-fg, .car-slide img, .finder-car img, .compare-table img, #classCarImg, #showcaseImg';
+  var TRIM_SEL = 'img.logo-img, img.layer-fg, .car-slide img, .finder-car img, .compare-table img, #classCarImg, #showcaseImg';
   function trimImage(img) {
     var cur = img.getAttribute('src') || '';
     var src = /^data:/.test(cur) ? img.getAttribute('data-src-orig') : cur;
@@ -509,7 +523,7 @@
 
   /* ---------- render everything ---------- */
   function renderAll() {
-    var steps = [renderHeader, renderFooter, bind, renderCarousel, renderFeatures, renderShowcase, renderFinder, renderCompare,
+    var steps = [applyLogoSize, renderHeader, renderFooter, bind, renderCarousel, renderFeatures, renderShowcase, renderFinder, renderCompare,
       renderStats, renderSmartList, renderClasses, renderOffers, renderSelects, renderRegions, renderBranchList, renderMaps,
       renderStories, renderNews, renderFleetGrid, renderServices, renderAbout, trimAll];
     steps.forEach(function (fn) { try { fn(); } catch (e) { console.error('[Onlys] ' + fn.name, e); } });
@@ -580,6 +594,7 @@
     var header = $('#site-header');
     var onScroll = function () { if (header) header.classList.toggle('is-scrolled', window.scrollY > 30); };
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    window.addEventListener('resize', function () { try { applyLogoSize(); } catch (e) {} });
 
     // hero side navigation highlight
     var side = $$('.side-nav a');
