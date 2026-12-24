@@ -97,7 +97,9 @@ p { margin: 0; }
 .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 17px; }
 .logo-mark { width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; background: linear-gradient(135deg, var(--accent), #0f2a8a); }
 .logo-mark .ico { width: 22px; height: 22px; color: #fff; }
-.logo-img { height: 36px; width: auto; }
+.logo-img { height: var(--logo-h, 44px); width: auto; max-width: 260px; object-fit: contain; }
+.site-footer .logo-img { height: var(--logo-h-footer, 48px); max-width: 280px; }
+@media (max-width: 900px) { .site-header .logo-img { height: var(--logo-h-mobile, 36px); max-width: 180px; } }
 .main-nav { display: flex; align-items: center; gap: 28px; }
 .nav-link { font-size: 16px; color: var(--muted); position: relative; padding: 6px 0; transition: color .2s; }
 .nav-link:hover, .nav-link.is-active { color: var(--text); }
