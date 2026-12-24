@@ -67,8 +67,10 @@
     if (!API) return;
     // Always check the sheet in the background. The saved copy only makes the
     // page appear instantly; the latest sheet content replaces it a moment later.
-    var url = API + (API.indexOf('?') > -1 ? '&' : '?') + 't=' + Date.now();
-    fetch(url).then(function (r) { return r.json(); }).then(function (data) {
+    // config.js starts this request in the <head>, before fonts, maps and the
+    // rest of the page load, so the sheet data is usually ready by now.
+    var req = window.ONLYS_PREFETCH || fetch(API + (API.indexOf('?') > -1 ? '&' : '?') + 't=' + Date.now()).then(function (r) { return r.json(); });
+    req.then(function (data) {
       if (!data || data.error) throw new Error(data && data.error);
       writeCache(data);
       var json = JSON.stringify(data);
@@ -449,11 +451,67 @@
     }).join('');
   }
 
+
+  /* ---------- auto-trim empty transparent space around car cut-outs ----------
+     Many car PNGs have big empty margins, which makes the car look like it's
+     floating. This crops each transparent image to the car itself. Works for
+     images in your GitHub repo (and any host that allows it); others are left as-is. */
+  var trimCache = {};
+  var TRIM_SEL = 'img.layer-fg, .car-slide img, .finder-car img, .compare-table img, #classCarImg, #showcaseImg';
+  function trimImage(img) {
+    var cur = img.getAttribute('src') || '';
+    var src = /^data:/.test(cur) ? img.getAttribute('data-src-orig') : cur;
+    if (!src || /^blob:|^data:/.test(src) || /\.(jpe?g)(\?|$)/i.test(src)) return;
+    if (trimCache[src] === false) return;
+    if (trimCache[src]) { if (img.src !== trimCache[src]) { img.setAttribute('data-src-orig', src); img.src = trimCache[src]; } return; }
+    if (trimCache[src + '#busy']) { trimCache[src + '#busy'].push(img); return; }
+    var waiting = trimCache[src + '#busy'] = [img];
+    var probe = new Image();
+    if (!/^(\/|\.|[a-z0-9_-]+\/)/i.test(src) && src.indexOf(location.origin) !== 0) probe.crossOrigin = 'anonymous';
+    probe.onload = function () {
+      var out = false;
+      try {
+        var w = probe.naturalWidth, h = probe.naturalHeight;
+        if (w && h) {
+          var c = document.createElement('canvas'); c.width = w; c.height = h;
+          var ctx = c.getContext('2d'); ctx.drawImage(probe, 0, 0);
+          var d = ctx.getImageData(0, 0, w, h).data;
+          var top = h, bottom = -1, left = w, right = -1, x, y, step = Math.max(1, Math.floor(Math.min(w, h) / 400));
+          for (y = 0; y < h; y += step) for (x = 0; x < w; x += step) {
+            if (d[(y * w + x) * 4 + 3] > 24) {
+              if (y < top) top = y; if (y > bottom) bottom = y;
+              if (x < left) left = x; if (x > right) right = x;
+            }
+          }
+          if (bottom >= 0) {
+            top = Math.max(0, top - step); left = Math.max(0, left - step);
+            bottom = Math.min(h - 1, bottom + step); right = Math.min(w - 1, right + step);
+            var cw = right - left + 1, ch = bottom - top + 1;
+            if (cw * ch < w * h * 0.94) {           // only bother if there's real empty space
+              var o = document.createElement('canvas'); o.width = cw; o.height = ch;
+              o.getContext('2d').drawImage(c, left, top, cw, ch, 0, 0, cw, ch);
+              out = o.toDataURL('image/png');
+            }
+          }
+        }
+      } catch (e) { out = false; }               // other host without permission: leave it
+      trimCache[src] = out; delete trimCache[src + '#busy'];
+      if (out) waiting.forEach(function (im) {
+        var a = im.getAttribute('src') || '';
+        var cur = /^data:/.test(a) ? im.getAttribute('data-src-orig') : a;
+        if (cur === src) { im.setAttribute('data-src-orig', src); im.src = out; }
+      });
+    };
+    probe.onerror = function () { trimCache[src] = false; delete trimCache[src + '#busy']; };
+    probe.src = src;
+  }
+  function trimAll() { $$(TRIM_SEL).forEach(function (img) { if (img.getAttribute('src')) trimImage(img); }); }
+
   /* ---------- render everything ---------- */
   function renderAll() {
     var steps = [renderHeader, renderFooter, bind, renderCarousel, renderFeatures, renderShowcase, renderFinder, renderCompare,
       renderStats, renderSmartList, renderClasses, renderOffers, renderSelects, renderRegions, renderBranchList, renderMaps,
-      renderStories, renderNews, renderFleetGrid, renderServices, renderAbout];
+      renderStories, renderNews, renderFleetGrid, renderServices, renderAbout, trimAll];
     steps.forEach(function (fn) { try { fn(); } catch (e) { console.error('[Onlys] ' + fn.name, e); } });
     if (location.hash && !renderAll.scrolled) {
       renderAll.scrolled = true;
