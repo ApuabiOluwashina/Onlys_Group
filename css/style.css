@@ -523,3 +523,60 @@ input[type="date"], input[type="time"] { color-scheme: dark; }
 /* fleet card footer: keep price and button tidy on narrow cards */
 .fleet-card-foot { flex-wrap: wrap; }
 .fleet-card-foot .btn { flex: 1 0 auto; }
+
+/* =========================================================
+   Grounded cars + shorter background sections
+   Cars sit on the bottom of their background with a ground
+   shadow under the wheels, instead of floating mid-section.
+   ========================================================= */
+.layer-bg { background-position: center bottom; }
+.layer-fg { filter: drop-shadow(0 10px 8px rgba(0,0,0,.55)); }
+
+/* Ground shadow under every layered car */
+.hero-visual, .perf-visual, .offers-inner > .layer-fg, .cta-inner > .layer-fg { position: relative; }
+.hero-visual .glow {
+  left: 6%; right: 6%; bottom: -1%; height: 12%;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,.85) 0%, rgba(0,0,0,.45) 45%, transparent 72%);
+  filter: blur(6px); z-index: 0;
+}
+.hero-visual .layer-fg { z-index: 1; }
+.ground { position: relative; }
+.ground::after {
+  content: ""; position: absolute; left: 8%; right: 8%; bottom: -2%; height: 12%; z-index: 0;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,.8) 0%, rgba(0,0,0,.4) 45%, transparent 72%);
+  filter: blur(6px); pointer-events: none;
+}
+.ground > img { position: relative; z-index: 1; }
+
+@media (min-width: 901px) {
+  /* HERO: shorter, car parked at the bottom */
+  .hero { min-height: clamp(560px, 80vh, 760px); padding: calc(var(--header-h) + 20px) 0 0; align-items: stretch; }
+  .hero-inner { align-items: end; padding-right: 110px; }
+  .hero-copy { align-self: center; padding: 30px 0 90px; }
+  .hero-visual { align-self: end; margin-bottom: 26px; }
+  .hero-car { max-height: 46vh; object-fit: contain; object-position: bottom; }
+  .scroll-hint { display: none; }
+
+  /* Inner page heroes */
+  .page-hero { min-height: 0; padding: calc(var(--header-h) + 20px) 0 0; }
+  .page-hero .hero-copy { padding: 40px 0 70px; }
+  .page-hero .hero-inner { padding-right: 0; }
+  .page-hero .hero-car { max-height: 340px; }
+
+  /* "Why us", offers and closing banner */
+  .perf, .offers, .cta { padding: 50px 0 0; }
+  .perf-inner, .offers-inner, .cta-inner { align-items: end; }
+  .perf-copy, .offers-copy, .cta-inner > div:first-child { align-self: center; padding-bottom: 50px; }
+  .perf-visual, .offers-inner > .ground, .cta-inner > .ground { margin-bottom: 22px; }
+  .perf-visual img, .offers-img, .cta-car { max-height: 340px; object-fit: contain; object-position: bottom; }
+}
+
+@media (max-width: 1100px) {
+  .hero-inner { padding-right: 0; }
+}
+@media (max-width: 900px) {
+  .hero { padding-bottom: 0; }
+  .hero-visual { margin-bottom: 18px; }
+  .perf, .offers, .cta { padding-bottom: 0; }
+  .perf-visual, .ground { margin-bottom: 16px; }
+}
