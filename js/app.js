@@ -123,6 +123,24 @@
     if (t('brand.logo') && need > base) root.setProperty('--header-h', need + 'px'); else root.removeProperty('--header-h');
   }
 
+  /* ---------- single combined image (car + background in one picture) ----------
+     Content key "<section>.full_image" (e.g. hero.full_image). When filled, the
+     section shows that one picture at its own proportions and hides the
+     separate background + car layers. "<section>.full_image_position" picks
+     which part stays in view on narrow screens (default: right bottom). */
+  function applyFullImages() {
+    $$('[data-full]').forEach(function (sec) {
+      var k = sec.getAttribute('data-full');
+      var src = t(k + '.full_image');
+      var img = sec.querySelector(':scope > img.full-img');
+      if (!src) { sec.classList.remove('is-full'); if (img) img.remove(); return; }
+      if (!img) { img = document.createElement('img'); img.className = 'full-img'; img.alt = ''; sec.appendChild(img); }
+      if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+      img.style.objectPosition = t(k + '.full_image_position') || 'right bottom';
+      sec.classList.add('is-full');
+    });
+  }
+
   /* ---------- shared header & footer ---------- */
   function renderHeader() {
     var h = $('#site-header'); if (!h) return;
@@ -523,7 +541,7 @@
 
   /* ---------- render everything ---------- */
   function renderAll() {
-    var steps = [applyLogoSize, renderHeader, renderFooter, bind, renderCarousel, renderFeatures, renderShowcase, renderFinder, renderCompare,
+    var steps = [applyLogoSize, renderHeader, renderFooter, bind, applyFullImages, renderCarousel, renderFeatures, renderShowcase, renderFinder, renderCompare,
       renderStats, renderSmartList, renderClasses, renderOffers, renderSelects, renderRegions, renderBranchList, renderMaps,
       renderStories, renderNews, renderFleetGrid, renderServices, renderAbout, trimAll];
     steps.forEach(function (fn) { try { fn(); } catch (e) { console.error('[Onlys] ' + fn.name, e); } });
